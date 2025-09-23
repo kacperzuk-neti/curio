@@ -625,6 +625,8 @@ func dealProposal(ctx context.Context, n *Node, signingAddr address.Address, cli
 	if err != nil {
 		return nil, xerrors.Errorf("wallet sign failed: %w", err)
 	}
+	fmt.Printf("PROPOSAL: %s\n", buf)
+	fmt.Printf("SIGNATURE: %s\n", sig)
 
 	return &market.ClientDealProposal{
 		Proposal:        proposal,
